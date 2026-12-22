@@ -1,0 +1,27 @@
+---
+import '../style.css';
+import { title as siteTitle, description as siteDescription } from '../site';
+
+const { title, description = siteDescription } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title ? `${title} | ${siteTitle}` : siteTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? siteTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
+  </head>
+  <body>
+    <header>
+      <a class="site" href="/">{siteTitle}</a>
+      <a href="/rss.xml">RSS</a>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #15171a);
+  --ink: light-dark(#1b1d21, #e8e9eb);
+  --quiet: light-dark(#5d636d, #a2a8b2);
+  --line: light-dark(#dfe2e6, #33373d);
+  --code: light-dark(#f5f6f8, #1e2125);
+  --link: light-dark(#0b57c4, #8ab8ff);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  padding: 0 20px 96px;
+  max-width: 720px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.65 Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  overflow-wrap: break-word;
+}
+header, h1, h2, h3, .meta, time, table {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+a { color: var(--link); text-underline-offset: 0.15em; }
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 0;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+header a { color: var(--quiet); text-decoration: none; }
+header a:hover { text-decoration: underline; }
+header .site { color: var(--ink); font-weight: 650; }
+h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.3; margin: 48px 0 12px; }
+h3 { font-size: 19px; margin: 32px 0 8px; }
+.meta, time { color: var(--quiet); font-size: 15px; }
+.meta { margin: 0 0 40px; }
+.intro { margin-bottom: 56px; }
+section > h2 { font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li { padding: 14px 0; }
+.posts a { font-size: 22px; line-height: 1.3; font-weight: 600; }
+.posts p { margin: 4px 0; }
+/* Charts stay readable on a phone: they scroll instead of shrinking. */
+p:has(> img[src$='.svg']) { overflow-x: auto; }
+p > img[src$='.svg'] { min-width: 600px; }
+img, svg, video { max-width: 100%; height: auto; vertical-align: middle; }
+pre { padding: 16px; border-radius: 6px; font-size: 14.5px; line-height: 1.55; overflow-x: auto; background: var(--code); }
+:not(pre) > code { font-size: 0.85em; background: var(--code); padding: 0.15em 0.35em; border-radius: 4px; }
+article li + li { margin-top: 6px; }
+blockquote { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--line); color: var(--quiet); }
+table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; line-height: 1.45; margin: 28px 0; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 20px 8px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.astro-code, .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }

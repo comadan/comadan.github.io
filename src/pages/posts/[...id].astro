@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { getPosts, formatDate } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date, section, draft } = post.data;
+const { Content } = await render(post);
+---
+<Page title={title} description={description}>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{` in ${section}`}{draft && ' (draft)'}</p>
+    <Content />
+  </article>
+</Page>

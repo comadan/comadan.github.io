@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import { description, sections, getPosts, formatDate } from '../site';
+
+const posts = await getPosts();
+const groups = sections
+  .map((name) => ({ name, posts: posts.filter((post) => post.data.section === name) }))
+  .filter((group) => group.posts.length > 0);
+---
+<Page>
+  <h1 class="intro">{description}</h1>
+  {groups.map((group) => (
+    <section>
+      <h2>{group.name}</h2>
+      <ul class="posts">
+        {group.posts.map(({ id, data }) => (
+          <li>
+            <a href={`/posts/${id}/`}>{data.title}</a>
+            <p>{data.description}</p>
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}{data.draft && ' (draft)'}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {groups.length === 0 && <p>No posts yet.</p>}
+</Page>

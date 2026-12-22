@@ -1,5 +1,5 @@
 ---
-title: Putting a price on every word of a prompt
+title: Regularized prompt training with hyperparameter search
 description: Charging a prompt tuner for length, odd wording and narrow rules kept its prompt at 115 words instead of 680, with about the same score on new examples.
 date: 2026-12-22
 section: Demos & Research
@@ -56,17 +56,19 @@ So with the starting weights, 300 more words have to fix at least 5% of the exam
 
 ## Results
 
-![Line chart: over 15 steps the unpenalized prompt grew from 116 to 680 words, while four penalized runs ended at 115 to 239](length.svg)
+![Line charts by tuning step. Unpenalized: training accuracy rose from 84.8% to 89.2%, while validation peaked at 90.6% at step 5 and ended at 88.8%. Search winner: training rose from 84.8% to 88.6%, while validation reached 89.8% at step 1 and ended at 89.4%. Length: the unpenalized prompt grew from 116 to 680 words, and the search winner to 239](training.svg)
 
-*One run per setting on MultiNLI, system and user prompt together.*
+*The prompt kept after each step, in grey without penalties and in blue with them. Words include the user prompt, and the other three penalized prompts ended at 115 to 178. For the validation curves, I rescored every kept prompt afterwards on the same 500 examples. Rescoring the same prompt moved its score by up to a point.*
 
-![Dot chart of accuracy gains: the unpenalized run gained 4.6 points in training and 1.2 on test, a wider gap than any penalized run](gains.svg)
+Without penalties, validation accuracy slipped 1.8 points after step 5 while training accuracy and length kept growing. That’s a hint of overfitting at most, since it’s close to the noise. The search winner’s validation accuracy levelled off after its first edit.
 
-*One run per setting: 400 training and 1,000 test examples.*
+![Dot chart of accuracy gains: the unpenalized run gained 4.6 points in training, 2.8 on validation and 1.2 on test, a wider gap between training and test than any penalized run](gains.svg)
+
+*One run per setting: 400 training, 500 validation and 1,000 test examples. Gains are measured from the starting prompt’s average over several scorings, and validation uses each run’s original score, so they differ from the curves above by up to about a point.*
 
 On test, all five tuned prompts are too close to call, at 86.8% to 87.3%. The starting prompt scored 85.6%.
 
-The unpenalized prompt had the best training and validation scores, but no advantage on test. Its training score improved 3.4 points more than its test score. In the penalized runs, the difference was 0.7 to 2.4. That’s what you’d hope for from regularization, though it could still be noise. This is a small test, with one run of each setting, but I expect the results to hold.
+The unpenalized prompt had the best training score, but no advantage on test. Its training score improved 3.4 points more than its test score. In the penalized runs, the difference was 0.7 to 2.4. That’s what you’d hope for from regularization, though it could still be noise. This is a small test, with one run of each setting, but I expect the results to hold.
 
 These results don’t show that searching for weights helps. The search winner, at 239 words, scored 87.2% on test, about the same as my starting weights at 115 words.
 
@@ -129,5 +131,9 @@ A test this size leaves some things open. I’ll cover more runs in a separate p
 - **The penalties haven’t been shown to improve accuracy.** The five tuned prompts are within 0.5 points of each other on test, well within noise.
 - **The gain from tuning is small.** Averaged over the five tuned prompts it is 1.5 points, with a 95% interval of 0.1 to 2.9.
 - **I can’t say which penalty matters.** Length alone might do all the work. So might simply telling the tuner to stay conceptual.
+
+## When to use this
+
+I’d save the penalties, and especially the search, for when you know or suspect that ordinary tuning isn’t working, or when a prompt that keeps growing longer is very likely to overfit. Penalized training can do worse, or not be worth the cost. On a second dataset, 12 easily confused intents from [BANKING77](https://arxiv.org/abs/2003.04807), my default penalties scored 2.1 points lower on test than no penalties (three runs each, 95% interval 0.6 to 3.5), and lower in training too, which looks like underfitting.
 
 If you want to try it, the [regularized prompt tuning skill](https://github.com/comadan/skills/tree/main/prompting/regularized-prompt-tuning) is on GitHub.

@@ -1,5 +1,5 @@
 ---
-title: Shrinking prompts (and possibly overfitting) with regularization
+title: Controlling prompt growth (and possibly overfitting) with regularization
 description: Penalized prompts stayed about a quarter of the length of unpenalized ones with similar accuracy, over three runs each on two datasets.
 date: 2026-12-29
 section: Demos & Research
